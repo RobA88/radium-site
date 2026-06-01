@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- the four dots from the ra88 mark, recentred into a square for crisp tab/bookmark display -->
+  <g fill="#FE6801">
+    <circle cx="21" cy="21" r="10"/>
+    <circle cx="43" cy="21" r="10"/>
+    <circle cx="21" cy="43" r="10"/>
+    <circle cx="43" cy="43" r="10"/>
+  </g>
+</svg>
