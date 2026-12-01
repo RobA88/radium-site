@@ -1,164 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radium Design Ltd.</title>
+<meta name="description" content="Radium Design Ltd. Interface design, motion and build, for people making complicated things.">
+<meta property="og:title" content="Radium Design Ltd.">
+<meta property="og:description" content="Interface design, motion and build, for people making complicated things.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ra88.design/">
+<meta name="theme-color" content="#1B1B1A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FE6801'/%3E%3C/svg%3E">
+<style>
+  :root {
+    /* ───parameters─── */
+    --bg:        #1B1B1A;   /* page colour */
+    --ink:       #FE6801;   /* the logo's fill */
+    --glow:      #040404;   /* pool behind the logo */
+    --glow-x:    50%;
+    --glow-y:    42%;       /* nudged up so the pool sits behind the mark, not the text */
+    --glow-size: 60%;
+    --logo-max:  400px;
+    --logo-pad:  8vw;
 
-  <!-- ─── EDIT PER SITE ─────────────────────────────────────────── -->
-  <title>Radium Design</title>                                <!-- browser tab + search result -->
-  <meta name="description" content="Radium Design — coming soon.">
-  <meta property="og:title" content="Radium Design">          <!-- shown when the link is shared -->
-  <meta property="og:description" content="Coming soon.">
-  <meta property="og:type" content="website">
-  <!-- <meta property="og:url" content="https://ra88.co.uk"> -->
-  <link rel="icon" href="favicon.svg">                   <!-- the square dot-cluster icon -->
-  <meta name="theme-color" content="#1B1B1A">
-  <!-- ───────────────────────────────────────────────────────────── -->
+    --text:      #CFC9C3;   /* the line — measured 10.5:1 on --bg */
+    --quiet:     #6f6a66;   /* small label — as the original tagline */
 
-  <style>
-    :root {
-      /* ───parameters─── */
-      --bg:        #1B1B1A;   /* page colour */
-      --ink:       #FE6801;   /* the logo's fill */
-      --glow:      #040404;   /* pool behind the logo (set = --bg for flat) */
-      --glow-x:    50%;       /* glow centre — horizontal */
-      --glow-y:    50%;       /* glow centre — vertical (nudge to sit behind the mark) */
-      --glow-size: 60%;       /* how far the pool spreads before hitting --bg */
-      --logo-max:  400px;     /* widest the logo will ever get */
-      --logo-pad:  8vw;       /* breathing room on small screens */
+    /* ─── MOTION — ENTRANCE (plays once on load) ─── */
+    --rise-dur:   2.5s;
+    --rise-delay: .3s;
 
-      /* ─── MOTION — ENTRANCE (plays once on load) ─── */
-      --rise-dur:   2.5s;     /* the fade-up */
-      --rise-delay: .3s;      /* the beat of stillness before it arrives */
+    --glint-dur:  .8s;
+    --glint-at:   2.1s;
 
-      --glint-dur:  .8s;      /* the brightness bloom */
-      --glint-at:   2.1s;     /* when the bloom fires, measured into the rise */
+    --sweep-dur:      2.1s;
+    --sweep-at:       1.6s;
+    --sweep-angle:    115deg;
+    --sweep-strength: .95;
 
-      --sweep-dur:      2.1s; /* how long the specular streak takes to cross */
-      --sweep-at:       1.6s; /* when it crosses, measured into the rise */
-      --sweep-angle:    115deg;/* tilt of the light band */
-      --sweep-strength: .95;  /* peak whiteness of the streak (0-1) */
+    /* ─── MOTION — REPLAY (fires on press) ─── */
+    --glint-dur-replay: .55s;
+    --sweep-dur-replay: .9s;
 
-      /* ─── MOTION — REPLAY (fires on press, independent of the entrance) ─── */
-      --glint-dur-replay: .55s; /* snappier bloom on press */
-      --sweep-dur-replay: .9s;  /* snappier streak on press */
-    }
+    /* ─── the words arrive as the glint blooms ─── */
+    --say-at:   1.75s;
+    --say-dur:  .9s;
+  }
 
-    * { margin: 0; box-sizing: border-box; }
+  * { margin: 0; box-sizing: border-box; }
 
-    html, body { height: 100%; }
+  html, body { height: 100%; }
 
-    body {
-      display: grid;
-      place-items: center;
-      padding: var(--logo-pad);
-      background: var(--bg);
-      background-image: radial-gradient(circle at var(--glow-x) var(--glow-y),
-                                        var(--glow) 0%, var(--bg) var(--glow-size));
-      -webkit-font-smoothing: antialiased;
-    }
+  body {
+    display: grid;
+    place-items: center;
+    padding: var(--logo-pad);
+    background: var(--bg);
+    background-image: radial-gradient(circle at var(--glow-x) var(--glow-y),
+                                      var(--glow) 0%, var(--bg) var(--glow-size));
+    -webkit-font-smoothing: antialiased;
+    font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
 
-    /* the mark: SVG inlined as an alpha mask (self-contained — works on file:// and https) */
-    .logo {
-      position: relative;
-      width: min(var(--logo-max), 100%);
-      aspect-ratio: 397 / 207;          /* the logo's native ratio */
-      background: var(--ink);
-      -webkit-mask: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMzk3cHgiIGhlaWdodD0iMjA3cHgiIHZpZXdCb3g9IjAgMCAzOTcgMjA3IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPnJhODgtbG9nby1taWQ8L3RpdGxlPgogICAgPGcgaWQ9IlBhZ2UtMSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9InJhODgtbG9nby1taWQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIC0xKSIgZmlsbD0iI0ZFNjgwMSI+CiAgICAgICAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDEpIj4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0wLDEwMi40NDMzOCBDMCw1Ny45Njc4MDI3IDM1Ljg2MDU3OTMsMjEuNjg1MDk1IDgwLjY4NjMwMzQsMjEuNjg1MDk1IEwxMTcuNzE2MjQ5LDIxLjY4NTA5NSBMMTE3LjcxNjI0OSw1Ny45Njc4MDI3IEw4MC42ODYzMDM0LDU3Ljk2NzgwMjcgQzU2LjEyOTYwMjQsNTcuOTY3ODAyNyAzNi4yNTAzNjgyLDc3Ljg2NDc3MTUgMzYuMjUwMzY4MiwxMDIuNDQzMzggTDM2LjI1MDM2ODIsMjA3IEwwLDIwNyBMMCwxMDIuNDQzMzggWiIgaWQ9IlBhdGgiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTMwNi4zNzQwOCwyMDYuMjE5NzI3IEwyNzAuMTIzNzExLDIwNi4yMTk3MjcgTDI3MC4xMjM3MTEsMTEzLjc1NzM0MyBDMjcwLjEyMzcxMSw4Mi41NDY0MTEyIDI0NS4xNzcyMjEsNTcuMTg3NTI5NCAyMTMuOTk0MTA5LDU3LjE4NzUyOTQgQzE4Mi44MTA5OTcsNTcuMTg3NTI5NCAxNTcuODY0NTA3LDgyLjU0NjQxMTIgMTU3Ljg2NDUwNywxMTMuNzU3MzQzIEMxNTcuODY0NTA3LDE0NC45NjgyNzQgMTgyLjgxMDk5NywxNjkuOTM3MDE5IDIxMy45OTQxMDksMTY5LjkzNzAxOSBMMjEzLjk5NDEwOSwyMDYuMjE5NzI3IEMxNjIuOTMxNzYyLDIwNi4yMTk3MjcgMTIxLjYxNDEzOCwxNjQuODY1MjQzIDEyMS42MTQxMzgsMTEzLjc1NzM0MyBDMTIxLjYxNDEzOCw2Mi42NDk0NDI0IDE2Mi45MzE3NjIsMjAuOTA0ODIxNyAyMTMuOTk0MTA5LDIwLjkwNDgyMTcgQzI2NS4wNTY0NTYsMjAuOTA0ODIxNyAzMDYuMzc0MDgsNjIuNjQ5NDQyNCAzMDYuMzc0MDgsMTEzLjc1NzM0MyBMMzA2LjM3NDA4LDIwNi4yMTk3MjcgWiIgaWQ9IlBhdGgiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM0MC45MzUzNjIiIGN5PSIxNS43NjgwMjI2IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM0MC45MzUzNjIiIGN5PSI0NC4xMTc5NTE5IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM4MC42Mjg4NjYiIGN5PSIxNS43NjgwMjI2IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM4MC42Mjg4NjYiIGN5PSI0NC4xMTc5NTE5IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICA8L2c+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=") center / contain no-repeat;
-              mask: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMzk3cHgiIGhlaWdodD0iMjA3cHgiIHZpZXdCb3g9IjAgMCAzOTcgMjA3IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPnJhODgtbG9nby1taWQ8L3RpdGxlPgogICAgPGcgaWQ9IlBhZ2UtMSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9InJhODgtbG9nby1taWQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIC0xKSIgZmlsbD0iI0ZFNjgwMSI+CiAgICAgICAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDEpIj4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0wLDEwMi40NDMzOCBDMCw1Ny45Njc4MDI3IDM1Ljg2MDU3OTMsMjEuNjg1MDk1IDgwLjY4NjMwMzQsMjEuNjg1MDk1IEwxMTcuNzE2MjQ5LDIxLjY4NTA5NSBMMTE3LjcxNjI0OSw1Ny45Njc4MDI3IEw4MC42ODYzMDM0LDU3Ljk2NzgwMjcgQzU2LjEyOTYwMjQsNTcuOTY3ODAyNyAzNi4yNTAzNjgyLDc3Ljg2NDc3MTUgMzYuMjUwMzY4MiwxMDIuNDQzMzggTDM2LjI1MDM2ODIsMjA3IEwwLDIwNyBMMCwxMDIuNDQzMzggWiIgaWQ9IlBhdGgiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTMwNi4zNzQwOCwyMDYuMjE5NzI3IEwyNzAuMTIzNzExLDIwNi4yMTk3MjcgTDI3MC4xMjM3MTEsMTEzLjc1NzM0MyBDMjcwLjEyMzcxMSw4Mi41NDY0MTEyIDI0NS4xNzcyMjEsNTcuMTg3NTI5NCAyMTMuOTk0MTA5LDU3LjE4NzUyOTQgQzE4Mi44MTA5OTcsNTcuMTg3NTI5NCAxNTcuODY0NTA3LDgyLjU0NjQxMTIgMTU3Ljg2NDUwNywxMTMuNzU3MzQzIEMxNTcuODY0NTA3LDE0NC45NjgyNzQgMTgyLjgxMDk5NywxNjkuOTM3MDE5IDIxMy45OTQxMDksMTY5LjkzNzAxOSBMMjEzLjk5NDEwOSwyMDYuMjE5NzI3IEMxNjIuOTMxNzYyLDIwNi4yMTk3MjcgMTIxLjYxNDEzOCwxNjQuODY1MjQzIDEyMS42MTQxMzgsMTEzLjc1NzM0MyBDMTIxLjYxNDEzOCw2Mi42NDk0NDI0IDE2Mi45MzE3NjIsMjAuOTA0ODIxNyAyMTMuOTk0MTA5LDIwLjkwNDgyMTcgQzI2NS4wNTY0NTYsMjAuOTA0ODIxNyAzMDYuMzc0MDgsNjIuNjQ5NDQyNCAzMDYuMzc0MDgsMTEzLjc1NzM0MyBMMzA2LjM3NDA4LDIwNi4yMTk3MjcgWiIgaWQ9IlBhdGgiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM0MC45MzUzNjIiIGN5PSIxNS43NjgwMjI2IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM0MC45MzUzNjIiIGN5PSI0NC4xMTc5NTE5IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM4MC42Mjg4NjYiIGN5PSIxNS43NjgwMjI2IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM4MC42Mjg4NjYiIGN5PSI0NC4xMTc5NTE5IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICA8L2c+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=") center / contain no-repeat;
-      cursor: pointer;                  /* hint that it's pressable */
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      animation:
-        rise  var(--rise-dur)  cubic-bezier(.2,.7,.2,1) var(--rise-delay) both,
-        glint var(--glint-dur) ease-out calc(var(--rise-delay) + var(--glint-at)) both;
-    }
+  .stack {
+    width: min(var(--logo-max), 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
 
-    /* the travelling highlight — clipped to the glyphs by the parent's mask */
-    .sweep {
-      position: absolute;
-      inset: -50%;                       /* oversized so the diagonal covers fully */
-      background: linear-gradient(var(--sweep-angle),
-        rgba(255,255,255,0)                     44%,
-        rgba(255,255,255,var(--sweep-strength)) 50%,
-        rgba(255,255,255,0)                     56%);
-      transform: translateX(-150%);
-      animation: sweep var(--sweep-dur) ease-in-out
-                 calc(var(--rise-delay) + var(--sweep-at)) both;
-    }
+  /* the mark: SVG inlined as an alpha mask (self-contained) */
+  .logo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 397 / 207;
+    background: var(--ink);
+    -webkit-mask: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMzk3cHgiIGhlaWdodD0iMjA3cHgiIHZpZXdCb3g9IjAgMCAzOTcgMjA3IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPnJhODgtbG9nby1taWQ8L3RpdGxlPgogICAgPGcgaWQ9IlBhZ2UtMSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9InJhODgtbG9nby1taWQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIC0xKSIgZmlsbD0iI0ZFNjgwMSI+CiAgICAgICAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDEpIj4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0wLDEwMi40NDMzOCBDMCw1Ny45Njc4MDI3IDM1Ljg2MDU3OTMsMjEuNjg1MDk1IDgwLjY4NjMwMzQsMjEuNjg1MDk1IEwxMTcuNzE2MjQ5LDIxLjY4NTA5NSBMMTE3LjcxNjI0OSw1Ny45Njc4MDI3IEw4MC42ODYzMDM0LDU3Ljk2NzgwMjcgQzU2LjEyOTYwMjQsNTcuOTY3ODAyNyAzNi4yNTAzNjgyLDc3Ljg2NDc3MTUgMzYuMjUwMzY4MiwxMDIuNDQzMzggTDM2LjI1MDM2ODIsMjA3IEwwLDIwNyBMMCwxMDIuNDQzMzggWiIgaWQ9IlBhdGgiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTMwNi4zNzQwOCwyMDYuMjE5NzI3IEwyNzAuMTIzNzExLDIwNi4yMTk3MjcgTDI3MC4xMjM3MTEsMTEzLjc1NzM0MyBDMjcwLjEyMzcxMSw4Mi41NDY0MTEyIDI0NS4xNzcyMjEsNTcuMTg3NTI5NCAyMTMuOTk0MTA5LDU3LjE4NzUyOTQgQzE4Mi44MTA5OTcsNTcuMTg3NTI5NCAxNTcuODY0NTA3LDgyLjU0NjQxMTIgMTU3Ljg2NDUwNywxMTMuNzU3MzQzIEMxNTcuODY0NTA3LDE0NC45NjgyNzQgMTgyLjgxMDk5NywxNjkuOTM3MDE5IDIxMy45OTQxMDksMTY5LjkzNzAxOSBMMjEzLjk5NDEwOSwyMDYuMjE5NzI3IEMxNjIuOTMxNzYyLDIwNi4yMTk3MjcgMTIxLjYxNDEzOCwxNjQuODY1MjQzIDEyMS42MTQxMzgsMTEzLjc1NzM0MyBDMTIxLjYxNDEzOCw2Mi42NDk0NDI0IDE2Mi45MzE3NjIsMjAuOTA0ODIxNyAyMTMuOTk0MTA5LDIwLjkwNDgyMTcgQzI2NS4wNTY0NTYsMjAuOTA0ODIxNyAzMDYuMzc0MDgsNjIuNjQ5NDQyNCAzMDYuMzc0MDgsMTEzLjc1NzM0MyBMMzA2LjM3NDA4LDIwNi4yMTk3MjcgWiIgaWQ9IlBhdGgiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM0MC45MzUzNjIiIGN5PSIxNS43NjgwMjI2IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM0MC45MzUzNjIiIGN5PSI0NC4xMTc5NTE5IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM4MC42Mjg4NjYiIGN5PSIxNS43NjgwMjI2IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM4MC42Mjg4NjYiIGN5PSI0NC4xMTc5NTE5IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICA8L2c+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=") center / contain no-repeat;
+            mask: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMzk3cHgiIGhlaWdodD0iMjA3cHgiIHZpZXdCb3g9IjAgMCAzOTcgMjA3IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPnJhODgtbG9nby1taWQ8L3RpdGxlPgogICAgPGcgaWQ9IlBhZ2UtMSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9InJhODgtbG9nby1taWQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIC0xKSIgZmlsbD0iI0ZFNjgwMSI+CiAgICAgICAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDEpIj4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0wLDEwMi40NDMzOCBDMCw1Ny45Njc4MDI3IDM1Ljg2MDU3OTMsMjEuNjg1MDk1IDgwLjY4NjMwMzQsMjEuNjg1MDk1IEwxMTcuNzE2MjQ5LDIxLjY4NTA5NSBMMTE3LjcxNjI0OSw1Ny45Njc4MDI3IEw4MC42ODYzMDM0LDU3Ljk2NzgwMjcgQzU2LjEyOTYwMjQsNTcuOTY3ODAyNyAzNi4yNTAzNjgyLDc3Ljg2NDc3MTUgMzYuMjUwMzY4MiwxMDIuNDQzMzggTDM2LjI1MDM2ODIsMjA3IEwwLDIwNyBMMCwxMDIuNDQzMzggWiIgaWQ9IlBhdGgiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTMwNi4zNzQwOCwyMDYuMjE5NzI3IEwyNzAuMTIzNzExLDIwNi4yMTk3MjcgTDI3MC4xMjM3MTEsMTEzLjc1NzM0MyBDMjcwLjEyMzcxMSw4Mi41NDY0MTEyIDI0NS4xNzcyMjEsNTcuMTg3NTI5NCAyMTMuOTk0MTA5LDU3LjE4NzUyOTQgQzE4Mi44MTA5OTcsNTcuMTg3NTI5NCAxNTcuODY0NTA3LDgyLjU0NjQxMTIgMTU3Ljg2NDUwNywxMTMuNzU3MzQzIEMxNTcuODY0NTA3LDE0NC45NjgyNzQgMTgyLjgxMDk5NywxNjkuOTM3MDE5IDIxMy45OTQxMDksMTY5LjkzNzAxOSBMMjEzLjk5NDEwOSwyMDYuMjE5NzI3IEMxNjIuOTMxNzYyLDIwNi4yMTk3MjcgMTIxLjYxNDEzOCwxNjQuODY1MjQzIDEyMS42MTQxMzgsMTEzLjc1NzM0MyBDMTIxLjYxNDEzOCw2Mi42NDk0NDI0IDE2Mi45MzE3NjIsMjAuOTA0ODIxNyAyMTMuOTk0MTA5LDIwLjkwNDgyMTcgQzI2NS4wNTY0NTYsMjAuOTA0ODIxNyAzMDYuMzc0MDgsNjIuNjQ5NDQyNCAzMDYuMzc0MDgsMTEzLjc1NzM0MyBMMzA2LjM3NDA4LDIwNi4yMTk3MjcgWiIgaWQ9IlBhdGgiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM0MC45MzUzNjIiIGN5PSIxNS43NjgwMjI2IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM0MC45MzUzNjIiIGN5PSI0NC4xMTc5NTE5IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM4MC42Mjg4NjYiIGN5PSIxNS43NjgwMjI2IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICAgICAgPGVsbGlwc2UgaWQ9Ik92YWwiIGZpbGwtcnVsZT0ibm9uemVybyIgY3g9IjM4MC42Mjg4NjYiIGN5PSI0NC4xMTc5NTE5IiByeD0iMTYuMzcxMTM0IiByeT0iMTUuNzY4MDIyNiI+PC9lbGxpcHNlPgogICAgICAgICAgICA8L2c+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=") center / contain no-repeat;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    animation:
+      rise  var(--rise-dur)  cubic-bezier(.2,.7,.2,1) var(--rise-delay) both,
+      glint var(--glint-dur) ease-out calc(var(--rise-delay) + var(--glint-at)) both;
+  }
 
-    /* ─── REPLAY ON PRESS ───
-       Both fire immediately with their own snappier durations. No offset needed:
-       the glint is shorter, so its peak naturally lands just before the sweep
-       crosses — same ordering as the entrance, just quick. */
-    .logo.replay {
-      animation: glint var(--glint-dur-replay) ease-out 0s both;
-    }
-    .logo.replay .sweep {
-      animation: sweep var(--sweep-dur-replay) ease-in-out 0s both;
-    }
+  /* the travelling highlight — clipped to the glyphs by the parent's mask */
+  .sweep {
+    position: absolute;
+    inset: -50%;
+    background: linear-gradient(var(--sweep-angle),
+      rgba(255,255,255,0)                     44%,
+      rgba(255,255,255,var(--sweep-strength)) 50%,
+      rgba(255,255,255,0)                     56%);
+    transform: translateX(-150%);
+    animation: sweep var(--sweep-dur) ease-in-out
+               calc(var(--rise-delay) + var(--sweep-at)) both;
+  }
 
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(12px) scale(.965); }
-      to   { opacity: 1; transform: none; }
-    }
+  /* ─── REPLAY ON PRESS ─── */
+  .logo.replay { animation: glint var(--glint-dur-replay) ease-out 0s both; }
+  .logo.replay .sweep { animation: sweep var(--sweep-dur-replay) ease-in-out 0s both; }
 
-    @keyframes glint {
-      0%   { filter: brightness(1)    drop-shadow(0 0 0  rgba(254,104,1,0)); }
-      50%  { filter: brightness(1.75) drop-shadow(0 0 18px rgba(254,104,1,.55)); }
-      100% { filter: brightness(1)    drop-shadow(0 0 0  rgba(254,104,1,0)); }
-    }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px) scale(.965); }
+    to   { opacity: 1; transform: none; }
+  }
 
-    @keyframes sweep {
-      from { transform: translateX(-150%); }
-      to   { transform: translateX(150%); }
-    }
+  @keyframes glint {
+    0%   { filter: brightness(1)    drop-shadow(0 0 0  rgba(254,104,1,0)); }
+    50%  { filter: brightness(1.75) drop-shadow(0 0 18px rgba(254,104,1,.55)); }
+    100% { filter: brightness(1)    drop-shadow(0 0 0  rgba(254,104,1,0)); }
+  }
 
-    /* the quiet line — hidden until first hover, then it stays */
-    .tagline {
-      position: fixed; bottom: 6vh; left: 0; right: 0;
-      text-align: center;
-      color: #6f6a66;
-      font: 400 13px/1 ui-sans-serif, system-ui, sans-serif;
-      letter-spacing: .14em; text-transform: uppercase;
-      opacity: 0; transform: translateY(6px);
-      transition: opacity .7s ease, transform .7s ease;
-      pointer-events: none;
-    }
-    .tagline.revealed { opacity: 1; transform: none; }
+  @keyframes sweep {
+    from { transform: translateX(-150%); }
+    to   { transform: translateX(150%); }
+  }
 
-    @media (prefers-reduced-motion: reduce) {
-      .logo, .sweep, .logo.replay, .logo.replay .sweep { animation: none !important; }
-      .tagline { transition: none; }
-    }
-  </style>
+  @keyframes say {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .line {
+    margin-top: 2.1rem;
+    color: var(--text);
+    font-size: clamp(.98rem, 2.5vw, 1.08rem);
+    max-width: 30ch;
+    animation: say var(--say-dur) ease-out calc(var(--rise-delay) + var(--say-at)) both;
+  }
+
+  .contact {
+    margin-top: 2.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .55rem;
+    animation: say var(--say-dur) ease-out calc(var(--rise-delay) + var(--say-at) + .18s) both;
+  }
+
+  .label {
+    color: var(--quiet);
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  a.mail {
+    color: var(--text);
+    text-decoration: none;
+    font-size: clamp(1rem, 2.8vw, 1.1rem);
+    border-bottom: 1px solid rgba(254,104,1,.5);
+    padding-bottom: .16rem;
+    transition: color .25s, border-color .25s;
+    word-break: break-word;
+  }
+  a.mail:hover, a.mail:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
+  a.mail:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo, .sweep, .logo.replay, .logo.replay .sweep,
+    .line, .contact { animation: none !important; }
+  }
+</style>
 </head>
 <body>
-  <!-- Self-contained: folder only needs index.html + favicon.svg now -->
-  <div class="logo" role="img" aria-label="Radium Design">
-    <span class="sweep" aria-hidden="true"></span>
-  </div>
 
-  <p class="tagline">Coming soon</p>
+  <main class="stack">
+    <div class="logo" role="img" aria-label="Radium Design Ltd.">
+      <span class="sweep" aria-hidden="true"></span>
+    </div>
+
+    <p class="line">Interface design, motion and build, for people making complicated things.</p>
+
+    <div class="contact">
+      <span class="label">Get in touch</span>
+      <a class="mail" href="mailto:hello@ra88.design">hello@ra88.design</a>
+    </div>
+  </main>
 
   <script>
     const logo  = document.querySelector('.logo');
     const sweep = document.querySelector('.sweep');
-    const tag   = document.querySelector('.tagline');
 
-    // reveal the tagline (on hover, or on the press below for touch) and leave it shown
-    const reveal = () => tag.classList.add('revealed');
-
-    // restart glint + sweep: force them to "none", flush, then let the .replay rules take over
+    // restart glint + sweep: force them to "none", flush, then let .replay take over
     const flare = () => {
       logo.style.animation = sweep.style.animation = 'none';
-      void logo.offsetWidth;                       // reflow — animations are now truly cleared
+      void logo.offsetWidth;                       // reflow — animations truly cleared
       logo.style.animation = sweep.style.animation = '';
-      logo.classList.add('replay');                // .replay rules drive the snappier glint + sweep
+      logo.classList.add('replay');
     };
 
-    logo.addEventListener('pointerenter', reveal);
-    logo.addEventListener('pointerdown', () => { reveal(); flare(); });
+    logo.addEventListener('pointerdown', flare);
   </script>
+
 </body>
 </html>
